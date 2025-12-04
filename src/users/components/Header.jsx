@@ -32,6 +32,8 @@ function Header() {
 
   return (
 
+
+
     
  <div>
     <Navbar>
@@ -39,14 +41,14 @@ function Header() {
         <img src="../public/download.png" className="mr-3 h-6 sm:h-15 w-15" alt="Logo" />
         <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">BOOK STORE</span>
       </NavbarBrand>
-      <div className="flex gap-7 md:order-2">
+      <div className="flex md:order-2">
        {
         userData?
         <Dropdown 
           arrowIcon={false}
           inline
           label={
-            <Avatar alt="User settings" img={userData.profile} rounded />
+            <Avatar alt="User settings" img={userData.profile} rounded/>
           }
         >
           <img src="https://cdn-icons-png.flaticon.com/512/6522/6522516.png" alt="" />
@@ -69,6 +71,8 @@ function Header() {
         <Link to={"/contact"} className="text-amber-50">Contact</Link>
       </NavbarCollapse>
     </Navbar> 
+
+    
   </div>
 
   )

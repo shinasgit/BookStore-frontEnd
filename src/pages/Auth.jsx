@@ -92,7 +92,7 @@ function Auth({ register }) {
           "userDetails",
           JSON.stringify(response.data.user)
         );
-        sessionStorage.setItem("token",JSON.stringify(response.data.user));
+        sessionStorage.setItem("token",JSON.stringify(response.data.token));
 
         toast.success("Login successfull", {
           position: "top-center",
@@ -156,7 +156,7 @@ function Auth({ register }) {
 
       if (response.status === 201) {
         sessionStorage.setItem("userDetails",JSON.stringify(response.data.user));
-        sessionStorage.setItem("token",JSON.stringify(response.data.user));
+        sessionStorage.setItem("token",JSON.stringify(response.data.token));
         
         toast.success("Login successfull", {
           position: "top-center",

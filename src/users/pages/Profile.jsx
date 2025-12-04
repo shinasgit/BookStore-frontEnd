@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../components/Header";
 import { Button, ButtonGroup } from "flowbite-react";
 import { Label, TextInput, Textarea } from "flowbite-react";
@@ -11,9 +11,121 @@ import { FaMoneyCheck } from "react-icons/fa";
 import { Card } from "flowbite-react";
 
 import { BsCashCoin } from "react-icons/bs";
+import { useState } from "react";
+import { addBookAPI } from "../../services/allAPI";
 
 
 function Profile() {
+
+const[token,setToken]=useState('')
+
+  //to hold imgurl
+const [preview , setPreview] = useState("")
+
+//to hold imglist array
+const [previewList, setPreviewList] = useState([])
+
+const handleUpload=(e)=>{
+  // console.log(e);
+  console.log(e.target.files[0]);
+  let imgArray = bookDetails.uploadImage
+  imgArray.push(e.target.files[0]) //[file,file]
+  setBookDetails({...bookDetails,uploadImage:imgArray})
+
+  //convert img file to url
+  const url = URL.createObjectURL(e.target.files[0])
+  console.log(url);
+  setPreview(url)
+  
+  //to hold3 image details
+  let imgList = previewList
+  imgList.push(url)
+  console.log(imgList);
+
+  setPreviewList(imgList)
+  
+
+}
+
+
+
+const [ bookDetails, setBookDetails ] = useState({
+   title:"",
+   author:"",
+   noOFpages:"",
+   imgUrl:"",
+   price:"",
+   discountPrice:"",
+   abstract:"",
+   publisher:"",
+   language:"",
+   isbn:"",
+   category:"",
+   uploadImage:[]
+})
+
+
+const {title,author,noOFpages,imgUrl,price,discountPrice,abstract,publisher,language,isbn,category} = bookDetails
+
+
+const handleAddBook = async()=>{
+  console.log(token);
+  console.log(bookDetails);
+  
+  
+  // alert("Add book")
+  if(title==""||
+     author==""||
+     noOFpages==""||
+     imgUrl==""||
+     price==""||
+     discountPrice==""||
+     abstract==""||
+     publisher==""||
+     language==""||
+     isbn==""||
+     category=="")
+   {
+    alert("Please fill the form")
+}else{
+// console.log(bookDetails);
+    //API calling
+    //define reqheder
+    //1 to get token and remove ""
+    console.log(token);
+    
+    const updatedToken = token.replace(/"/g,"")
+console.log(updatedToken);
+
+    const reqHeader = {
+      Authorization : `Bearer ${updatedToken}`
+    }
+    console.log(reqHeader);
+    
+    //define reqbody - Formdata
+    const reqBody = new FormData()
+    //reqBody.append("title",title)
+    for(let key in bookDetails){
+      if(key!=="uploadImage"){
+        reqBody.append(key,bookDetails[key])
+      }else{
+        bookDetails.uploadImage.forEach(item=>{
+          reqBody.append("uploadImage",item)
+        })
+      }
+    }
+    console.log(reqBody);
+    
+    const response = await addBookAPI(reqBody,reqHeader)
+    console.log(response);
+    
+}
+
+
+}
+useEffect(()=>{
+  setToken(sessionStorage.getItem("token"))
+})
 
 
 
@@ -36,9 +148,9 @@ function Profile() {
             <MdVerified color="blue" className="size-6" />
           </span>
 
-          <span>
+          {/* <span>
             <EditProf />
-          </span>
+          </span> */}
 
           <p className="p-8 ml-5">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia,
@@ -69,42 +181,49 @@ function Profile() {
                   <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
                     <div className="flex max-w-md flex-col gap-4 ml-12">
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,title:e.target.value})}
                         id="input-gray"
                         placeholder="Title"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,author:e.target.value})}
                         id="input-gray"
                         placeholder="Author"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,noOFpages:e.target.value})}
                         id="input-gray"
                         placeholder="No of pages"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,imgUrl:e.target.value})}
                         id="input-gray"
                         placeholder="Image url"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,price:e.target.value})}
                         id="input-gray"
                         placeholder="Price"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,discountPrice:e.target.value})}
                         id="input-gray"
                         placeholder="Discount Price"
                         required
                         color="white"
                       />
                       <Textarea
+                      onChange={e=>setBookDetails({...bookDetails,abstract:e.target.value})}
                         color="white"
                         id="comment"
                         placeholder="Abstract"
@@ -114,24 +233,28 @@ function Profile() {
                     </div>
                     <div className="flex max-w-md flex-col gap-4 ml-12">
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,publisher:e.target.value})}
                         id="input-gray"
                         placeholder="Publisher"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,language:e.target.value})}
                         id="input-gray"
                         placeholder="Language"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,isbn:e.target.value})}
                         id="input-gray"
                         placeholder="ISBN"
                         required
                         color="white"
                       />
                       <TextInput
+                      onChange={e=>setBookDetails({...bookDetails,category:e.target.value})}
                         id="input-gray"
                         placeholder="Category"
                         required
@@ -140,24 +263,39 @@ function Profile() {
 
                       <div className="ms-30">
                         <label htmlFor="imgfile" >
-                          <input id="imgfile" type="file" hidden />
-                          <img src="https://www.pngplay.com/wp-content/uploads/8/Upload-Icon-Image-Transparent-Image.png" alt="" width={"120px"} />
+                          <input id="imgfile" type="file" hidden onChange={(e)=>handleUpload(e)} />
+                          {
+                            previewList.length<3? preview && preview? 
+                            <div className='flex justify-evenly'>
+                              <img src={preview} alt="" width={'100px'} height={'100px'}/>
+                            <img src="https://i.pinimg.com/474x/67/95/2b/67952b52665c7166da95c3d5858ab83c.jpg" width={'50px'} height={'20px'}  />
+                            </div>
+                            :
+                            <img src="https://www.pngall.com/wp-content/uploads/2/Upload-PNG.png" width={'100px'} height={'100px'}/>
+                            :""
+                          }
+                          {/* ------------preview list array 3 image add cheythathu------------- */}
+                          {
+                            preview && <div className='flex justify-evenly flex-wrap'>
+                              {
+                                previewList?.map(item=>(
+                                  <img src={item} alt="" width={'80px'} height={'80px'}/>
+                                ))
+                              }
+                            </div>
+                          }
+
                         </label>
                       </div>
 
                       <div className="flex justify-end-safe">
-                        <button
-                          type="button"
-                          class="text-white bg-gradient-to-r from-red-400 via-red-500 to-red-600 hover:bg-gradient-to-br focus:ring-0 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
-                        >
-                          Reset
-                        </button>
+                        <button type="button"
+                          class="text-white bg-gradient-to-r from-red-400 via-red-500 to-red-600 hover:bg-gradient-to-br focus:ring-0 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Reset</button>
 
-                        <button
+                        <button onClick={handleAddBook}
                           type="button"
-                          class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-0 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
-                        >
-                          Submit
+                          class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-0 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">
+                          Add Book
                         </button>
                       </div>
                     </div>
