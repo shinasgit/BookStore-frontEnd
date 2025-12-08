@@ -46,3 +46,18 @@ export const GetBookAdminAPI = async(reqHeader)=>{
 export const GetUserAdminAPI = async(reqHeader)=>{
     return await commonAPI('GET',`${serverURL}/api/admin-users`,{},reqHeader)
 }
+
+//10 post jobs -admin
+export const PostJobAdminAPI = async(reqBody,reqHeader)=>{
+    return await commonAPI('POST',`${serverURL}/api/admin-addjob`,reqBody,reqHeader)
+}
+
+//11 get job data - admin
+export const GetJobDataAdminAPI = async(reqHeader)=>{
+    return await commonAPI('GET',`${serverURL}/api/admin-carrier`,{},reqHeader)
+}
+
+//12 delete job - admin
+export const DeleteJobAdminAPI = async(id,reqHeader)=>{
+    return await commonAPI('DELETE',`${serverURL}/api/admin/deleteJob/${id}`,{},reqHeader)
+}
